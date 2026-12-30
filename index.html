@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>얼룩말영어학원 수현T | TRACK 4 어원 대장간 (Root-Forge)</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — ZEBRA NAVY & FORGE EMBER (ZERO EXTERNAL CDNs)
+       ========================================================================= */
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #142843;
+      --ember: #ea580c;
+      --ember-hi: #f59e0b;
+      --ember-bg: #fff7ed;
+      --ember-bd: #fdba74;
+
+      --prefix: #4f46e5;
+      --prefix-bg: #eef2ff;
+      --prefix-bd: #a5b4fc;
+
+      --root: #d97706;
+      --root-bg: #fffbeb;
+      --root-bd: #fcd34d;
+
+      --suffix: #059669;
+      --suffix-bg: #ecfdf5;
+      --suffix-bd: #6ee7b7;
+
+      --ok: #059669;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #6ee7b7;
+
+      --err: #e11d48;
+      --err-bg: #fff1f2;
+      --err-bd: #fda4af;
+
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --ink-sub: #334155;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+
+      --font-ko: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      --font-en: "Inter", "Segoe UI", system-ui, -apple-system, Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 30px rgba(30, 58, 95, 0.1);
+    }
+
+    body.dark {
+      --navy: #3b82f6;
+      --navy-dark: #2563eb;
+      --ember: #f97316;
+      --ember-hi: #fbbf24;
+      --ember-bg: rgba(234, 88, 12, 0.18);
+      --ember-bd: rgba(251, 146, 60, 0.45);
+
+      --prefix: #818cf8;
+      --prefix-bg: rgba(79, 70, 229, 0.22);
+      --prefix-bd: rgba(129, 140, 248, 0.48);
+
+      --root: #fbbf24;
+      --root-bg: rgba(217, 119, 6, 0.2);
+      --root-bd: rgba(251, 191, 36, 0.45);
+
+      --suffix: #34d399;
+      --suffix-bg: rgba(5, 150, 105, 0.2);
+      --suffix-bd: rgba(52, 211, 153, 0.45);
+
+      --ok: #34d399;
+      --ok-bg: rgba(5, 150, 105, 0.2);
+      --ok-bd: rgba(52, 211, 153, 0.45);
+
+      --err: #fb7185;
+      --err-bg: rgba(225, 29, 72, 0.2);
+      --err-bd: rgba(251, 113, 133, 0.48);
+
+      --bg: #090e1a;
+      --card: #111827;
+      --surface: #1e293b;
+      --ink: #f8fafc;
+      --ink-sub: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #2c3a4f;
+      --border-soft: #1f2d40;
+
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-ko);
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px 10px 44px;
+      line-height: 1.45;
+      word-break: keep-all;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* =========================================================================
+       2. APP SHELL, HEADER & MASTERY BAR
+       ========================================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      padding: 16px 15px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 10.6px;
+      font-weight: 800;
+      padding: 4.5px 11px;
+      border-radius: 999px;
+      letter-spacing: -0.02em;
+    }
+
+    .util-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .util-btn {
+      min-height: 33px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 10.8px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.14s ease;
+    }
+    .util-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .util-btn.active { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+    .util-btn.confirming { background: var(--err); border-color: var(--err); color: #ffffff; }
+
+    .header-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .app-title {
+      font-size: clamp(19px, 4.6vw, 23.5px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .app-sub {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .mastery-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mastery-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.4px;
+      font-weight: 800;
+      color: var(--ink-sub);
+    }
+    .mastery-meta strong { color: var(--ember); font-family: var(--font-mono); }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ember), var(--ember-hi));
+      transition: width 0.35s ease;
+    }
+
+    /* 2 Main Mode Tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .main-tab {
+      min-height: 42px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      font-size: 12.6px;
+      font-weight: 900;
+      color: var(--ink-sub);
+      transition: all 0.14s ease;
+    }
+    .main-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-panel { display: none; flex-direction: column; gap: 12px; }
+    .mode-panel.active { display: flex; }
+
+    /* =========================================================================
+       3. STAGE SELECTOR PILLS & STATUS STRIP
+       ========================================================================= */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .stage-pill {
+      padding: 7px 6px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .stage-pill:hover { border-color: var(--navy); }
+    .stage-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+    .stage-pill.cleared {
+      border-color: var(--ok-bd);
+      background: var(--ok-bg);
+    }
+    .stage-pill.cleared.active {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .sp-name {
+      font-size: 11.2px;
+      font-weight: 900;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .sp-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.82;
+    }
+    .new-chip {
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--ember-hi);
+      color: #0f172a;
+    }
+
+    /* Top Status Strip */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 11.8px;
+      font-weight: 800;
+    }
+
+    .st-left, .st-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .combo-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ember-bg);
+      border: 1px solid var(--ember-bd);
+      color: var(--ember);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .attempts-box {
+      font-size: 13.5px;
+      letter-spacing: 1px;
+    }
+
+    .hint-switch {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 10.8px;
+      font-weight: 800;
+      color: var(--ink-sub);
+    }
+    .hint-switch.on {
+      background: var(--prefix-bg);
+      border-color: var(--prefix);
+      color: var(--prefix);
+    }
+
+    /* =========================================================================
+       4. MISSION ORDER CARD (의뢰서)
+       ========================================================================= */
+    .order-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--ember);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .day-badge {
+      font-size: 10.8px;
+      font-weight: 900;
+      padding: 2.5px 8px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .pol-badge {
+      font-family: var(--font-mono);
+      font-size: 10.8px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .pol-pos { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+    .pol-neg { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+    .pol-neu { color: var(--muted); }
+    body.hard-mode .pol-badge,
+    body.hard-mode .sense-clue {
+      display: none !important;
+    }
+
+    .target-meaning {
+      font-size: clamp(19px, 4.8vw, 24px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .sense-clue {
+      font-size: 12.2px;
+      font-weight: 800;
+      color: var(--ember);
+      background: var(--ember-bg);
+      border: 1px solid var(--ember-bd);
+      border-radius: 8px;
+      padding: 5px 9px;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    .context-box {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: var(--font-en);
+      font-size: 13.8px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-sub);
+    }
+    .ctx-blank {
+      display: inline-block;
+      min-width: 78px;
+      border-bottom: 2.5px solid var(--ember);
+      color: var(--ember);
+      font-weight: 900;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .hint-banner {
+      display: none;
+      background: var(--root-bg);
+      border: 1.5px solid var(--root-bd);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 11.8px;
+      font-weight: 700;
+      animation: popIn 0.2s ease;
+    }
+    .hint-banner.show { display: block; }
+
+    /* =========================================================================
+       5. DYNAMIC FORGE ANVIL (모루) & MORPHEME TRAY
+       ========================================================================= */
+    .anvil-zone {
+      background: linear-gradient(180deg, var(--surface), var(--card));
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .anvil-slots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .anvil-plus {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .slot-box {
+      flex: 1 1 110px;
+      max-width: 185px;
+      min-height: 64px;
+      border-radius: 13px;
+      border: 2px dashed var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 8px;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+    .slot-box.st-prefix { border-color: var(--prefix-bd); background: var(--prefix-bg); }
+    .slot-box.st-root   { border-color: var(--root-bd);   background: var(--root-bg); }
+    .slot-box.st-suffix { border-color: var(--suffix-bd); background: var(--suffix-bg); }
+
+    .slot-box.filled {
+      border-style: solid;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .slot-box.locked {
+      border-style: solid;
+      border-color: var(--ok) !important;
+      background: var(--ok-bg) !important;
+      cursor: default;
+    }
+    .slot-box.wrong-shake {
+      border-color: var(--err) !important;
+      background: var(--err-bg) !important;
+      animation: shakeAnim 0.42s ease;
+    }
+    .slot-box.forged-gold {
+      border-color: var(--ember-hi) !important;
+      background: linear-gradient(135deg, var(--root-bg), var(--ok-bg)) !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+    }
+
+    .slot-role {
+      font-size: 9.8px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      opacity: 0.85;
+    }
+    .slot-box.st-prefix .slot-role { color: var(--prefix); }
+    .slot-box.st-root .slot-role   { color: var(--root); }
+    .slot-box.st-suffix .slot-role { color: var(--suffix); }
+    .slot-box.locked .slot-role    { color: var(--ok); }
+
+    .slot-val {
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .anvil-preview {
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .anvil-preview strong {
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    /* Spark Burst Effect */
+    .spark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ember-hi);
+      animation: sparkFly 0.65s ease-out forwards;
+    }
+
+    @keyframes sparkFly {
+      0%   { opacity: 1; transform: translate(0, 0) scale(1.2); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(-5px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Morpheme Block Tray */
+    .tray-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .tray-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .tray-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .tray-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tray-head {
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .th-prefix { color: var(--prefix); }
+    .th-root   { color: var(--root); }
+    .th-suffix { color: var(--suffix); }
+
+    .tile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .morph-btn {
+      min-height: 44px;
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .morph-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--navy); }
+    .morph-btn:active:not(:disabled) { transform: scale(0.96); }
+    .morph-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .morph-btn.used-prefix { background: var(--prefix); border-color: var(--prefix); color: #ffffff; }
+    .morph-btn.used-root   { background: var(--root);   border-color: var(--root);   color: #ffffff; }
+    .morph-btn.used-suffix { background: var(--suffix); border-color: var(--suffix); color: #ffffff; }
+
+    .dir-tag {
+      font-family: var(--font-ko);
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.78;
+    }
+    body.hard-mode .dir-tag { display: none; }
+
+    /* Action Buttons Row */
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .act-btn {
+      min-height: 46px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 12.8px;
+      font-weight: 800;
+      color: var(--ink);
+      transition: all 0.14s ease;
+    }
+    .act-btn:hover:not(:disabled) { background: var(--surface); }
+    .act-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .act-btn.btn-hint { border-color: var(--root); color: var(--root); background: var(--root-bg); }
+    .act-btn.btn-forge {
+      flex: 1;
+      min-width: 170px;
+      background: linear-gradient(135deg, var(--ember), var(--ember-hi));
+      border-color: var(--ember);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.32);
+    }
+    .act-btn.btn-forge:hover:not(:disabled) { filter: brightness(1.06); }
+
+    /* =========================================================================
+       6. FORGED RESULT PANEL & COGNATE FAMILY MAP
+       ========================================================================= */
+    .result-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: 16px;
+      padding: 15px 14px;
+      animation: popIn 0.28s ease;
+    }
+    .result-panel.show { display: flex; }
+    .result-panel.is-win  { background: var(--ok-bg);  border: 1.5px solid var(--ok-bd); }
+    .result-panel.is-miss { background: var(--err-bg); border: 1.5px solid var(--err-bd); }
+
+    .rp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rp-word-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rp-word {
+      font-family: var(--font-en);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .rp-split {
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-sub);
+    }
+    .rp-split .bar { color: var(--err); font-weight: 900; padding: 0 1px; }
+
+    .rp-block {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rp-block strong { color: var(--ink); }
+
+    .syn-chip {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .cognate-box {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--ember);
+      border-radius: 11px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cog-title { font-size: 11.8px; font-weight: 900; color: var(--ember); }
+    .cog-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cog-chip {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .next-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 13.8px;
+      font-weight: 900;
+    }
+    .next-btn:hover { opacity: 0.92; }
+
+    /* =========================================================================
+       7. MODE 2: SANDBOX LAB (🧪 자유 조합 대장간)
+       ========================================================================= */
+    .sb-head-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sb-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ember);
+      background: var(--ember-bg);
+      border: 1px solid var(--ember-bd);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .sb-result {
+      min-height: 92px;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .sb-result.found {
+      border-style: solid;
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      animation: popIn 0.24s ease;
+    }
+    .sb-result.fizzle {
+      border-style: solid;
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .sb-grid-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sb-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sb-sec-title {
+      font-size: 11.8px;
+      font-weight: 900;
+    }
+    .sb-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 6px;
+    }
+    .sb-tile {
+      min-height: 44px;
+      padding: 5px 4px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: all 0.12s ease;
+    }
+    .sb-tile:hover { border-color: var(--navy); }
+    .sb-tile.sel-p { background: var(--prefix); border-color: var(--prefix); color: #ffffff; }
+    .sb-tile.sel-r { background: var(--root);   border-color: var(--root);   color: #ffffff; }
+    .sb-m { font-family: var(--font-en); font-size: 12.8px; font-weight: 900; }
+    .sb-g { font-size: 9.5px; font-weight: 700; opacity: 0.8; }
+
+    .sb-log {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .sb-log-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-bd);
+      color: var(--ok);
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       8. MODALS (STAGE RESULT, CODEX, RULES) & TOAST
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 17px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: popIn 0.22s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border-soft);
+      padding-bottom: 9px;
+    }
+    .modal-title { font-size: 16px; font-weight: 900; }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: var(--surface); color: var(--ink); }
+
+    .res-hero {
+      text-align: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+    }
+    .res-hero.pass { background: var(--ok-bg); border-color: var(--ok); }
+    .res-hero.fail { background: var(--err-bg); border-color: var(--err); }
+    .res-rank {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+    .res-score { font-family: var(--font-mono); font-size: 24px; font-weight: 900; }
+
+    .modal-btn-col { display: flex; flex-direction: column; gap: 7px; }
+    .modal-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .m-btn {
+      min-height: 43px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 12.6px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .m-btn-primary { background: var(--navy); color: #ffffff; }
+    .m-btn-retry   { background: var(--err);  color: #ffffff; }
+    .m-btn-outline { border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); }
+
+    /* Codex Controls */
+    .codex-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .teacher-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.4px;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4.5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .teacher-lbl input { width: 14px; height: 14px; accent-color: var(--navy); }
+
+    .codex-search {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 12.2px;
+      outline: none;
+    }
+    .codex-search:focus { border-color: var(--navy); }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .f-pill {
+      padding: 4.5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 10.8px;
+      font-weight: 800;
+      color: var(--ink-sub);
+    }
+    .f-pill.active { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+
+    .codex-list { display: flex; flex-direction: column; gap: 8px; }
+    .cx-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ember);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cx-card.locked {
+      border-left-color: var(--border);
+      opacity: 0.62;
+    }
+    .cx-blur {
+      filter: blur(4px);
+      user-select: none;
+    }
+    .cx-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.6px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .cx-w { font-family: var(--font-en); font-size: 14px; font-weight: 900; color: var(--ink); }
+    .cx-m { font-size: 12px; font-weight: 700; color: var(--ink-sub); }
+
+    .rule-list { display: flex; flex-direction: column; gap: 8px; font-size: 12.2px; color: var(--ink-sub); }
+    .rule-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      line-height: 1.48;
+    }
+    .rule-item strong { color: var(--ink); }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 260;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 520px) {
+      .app-shell { padding: 13px 10px 18px; border-radius: 16px; }
+      .stage-grid { grid-template-columns: repeat(2, 1fr); }
+      .tray-grid.cols-3 { grid-template-columns: 1fr; }
+      .tray-grid.cols-3 .tile-list { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main class="app-shell">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <span class="brand-pill">얼룩말영어학원 수현T · TRACK 4 어휘 LINK</span>
+      <div class="util-group">
+        <button id="btnCodex" class="util-btn" type="button">📖 어원 도감</button>
+        <button id="btnRules" class="util-btn" type="button">❓ 규칙</button>
+        <button id="btnSound" class="util-btn" type="button">🔇 효과음</button>
+        <button id="btnDark" class="util-btn" type="button">🌙 다크</button>
+      </div>
+    </div>
+
+    <!-- Header & Mastery Bar -->
+    <header class="header-main">
+      <div>
+        <h1 class="app-title">⚒️ TRACK 4 어원 대장간 (Root-Forge)</h1>
+        <p class="app-sub">LINK 36 Day (Vol.1 + Vol.2) 어근 조립 · 동계어 확장 퍼즐</p>
+      </div>
+      <div class="mastery-bar-wrap">
+        <div class="mastery-meta">
+          <span>전체 단조 마스터리</span>
+          <strong id="masteryText">0 / 60 (0%)</strong>
+        </div>
+        <div class="prog-track"><div id="masteryFill" class="prog-fill"></div></div>
+      </div>
+    </header>
+
+    <!-- 2 Main Mode Tabs -->
+    <nav id="mainTabs" class="main-tabs" aria-label="메인 모드">
+      <button type="button" class="main-tab active" data-mode="mission">🔨 의뢰서 단조 (Mission Forge)</button>
+      <button type="button" class="main-tab" data-mode="sandbox">🧪 자유 조합 대장간 (Sandbox Lab)</button>
+    </nav>
+
+    <!-- =======================================================================
+         MODE 1: MISSION FORGE (의뢰서 단조)
+         ======================================================================= -->
+    <section id="missionPanel" class="mode-panel active">
+      <!-- 6 Stage Selector Pills -->
+      <div id="stageGrid" class="stage-grid"></div>
+
+      <!-- Top Status Strip -->
+      <div class="status-strip">
+        <div class="st-left">
+          <span id="hudProg" style="font-family:var(--font-mono);">1 / 12</span>
+          <span id="hudCombo" class="combo-pill">🔥 x0</span>
+          <span id="hudAttempts" class="attempts-box" title="남은 단조 기회">⚒️⚒️⚒️</span>
+        </div>
+        <div class="st-right">
+          <button id="btnHintMode" type="button" class="hint-switch on">★ 방향·극성 힌트 ON</button>
+        </div>
+      </div>
+
+      <!-- Mission Order Card -->
+      <article class="order-card">
+        <div class="order-meta">
+          <span id="orderDayBadge" class="day-badge">Vol.1 · D01</span>
+          <span id="orderPolBadge" class="pol-badge pol-pos">극성 [+]</span>
+        </div>
+        <div id="orderMeaning" class="target-meaning">포함하다</div>
+        <div id="orderClue" class="sense-clue">[→●] 안으로 + 닫다</div>
+        <div id="orderSentence" class="context-box"></div>
+      </article>
+
+      <!-- Progressive Hint Banner -->
+      <div id="hintBanner" class="hint-banner"></div>
+
+      <!-- Dynamic Forge Anvil -->
+      <div id="anvilZone" class="anvil-zone">
+        <div id="sparkLayer" class="spark-layer"></div>
+        <div id="anvilSlots" class="anvil-slots"></div>
+        <div id="anvilPreview" class="anvil-preview">조합 미리보기: <strong>? + ?</strong></div>
+      </div>
+
+      <!-- Morpheme Block Tray -->
+      <div id="trayGrid" class="tray-grid cols-2"></div>
+
+      <!-- Action Buttons -->
+      <div id="actionRow" class="action-row">
+        <button id="btnHint" type="button" class="act-btn btn-hint">💡 힌트</button>
+        <button id="btnClear" type="button" class="act-btn">↺ 비우기</button>
+        <button id="btnForge" type="button" class="act-btn btn-forge" disabled>🔨 단조하기 (FORGE!)</button>
+      </div>
+
+      <!-- Forged Result Panel -->
+      <div id="resultPanel" class="result-panel"></div>
+    </section>
+
+    <!-- =======================================================================
+         MODE 2: SANDBOX LAB (자유 조합 대장간)
+         ======================================================================= -->
+    <section id="sandboxPanel" class="mode-panel">
+      <div class="sb-head-card">
+        <div>
+          <strong style="font-size:13.5px;">🧪 접두사 1개 + 어근 1개를 자유롭게 조합해 보세요</strong>
+          <div style="font-size:11.2px; color:var(--muted);">실제 LINK 36 Day 단어가 탄생하면 도감에 기록됩니다!</div>
+        </div>
+        <span id="sbCountBadge" class="sb-count">발견 0 / 56</span>
+      </div>
+
+      <div id="sbResult" class="sb-result">
+        <div style="font-size:13px; font-weight:800; color:var(--muted);">아래에서 접두사와 어근을 각각 1개씩 눌러 단조하세요 ⚒️</div>
+      </div>
+
+      <div class="sb-grid-wrap">
+        <div class="sb-section">
+          <div class="sb-sec-title th-prefix">1) 접두사 (Prefix · 방향/극성)</div>
+          <div id="sbPrefixTiles" class="sb-tiles"></div>
+        </div>
+        <div class="sb-section">
+          <div class="sb-sec-title th-root">2) 어근 (Root · 핵심 동작)</div>
+          <div id="sbRootTiles" class="sb-tiles"></div>
+        </div>
+        <div class="sb-section">
+          <div class="sb-sec-title" style="color:var(--ok);">✨ 발견한 LINK 조합 목록</div>
+          <div id="sbLog" class="sb-log"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       STAGE COMPLETION MODAL
+       ========================================================================= -->
+  <div id="stageModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="stageModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="stageModalTitle" class="modal-title">⚒️ 스테이지 단조 리포트</h2>
+        <button id="closeStageModal" class="modal-close" type="button" aria-label="닫기">×</button>
+      </div>
+      <div id="stageModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FORGE CODEX MODAL (📖 어원 도감)
+       ========================================================================= -->
+  <div id="codexModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="codexModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="codexModalTitle" class="modal-title">📖 LINK 어원 도감 (60어)</h2>
+        <button id="closeCodexModal" class="modal-close" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="codex-top">
+        <div id="codexFilters" class="filter-pills">
+          <button type="button" class="f-pill active" data-cfilter="all">전체</button>
+          <button type="button" class="f-pill" data-cfilter="v1">Vol.1 (S1~4)</button>
+          <button type="button" class="f-pill" data-cfilter="s6">Vol.2 · S6 학문</button>
+          <button type="button" class="f-pill" data-cfilter="s7">Vol.2 · S7 다의어</button>
+          <button type="button" class="f-pill" data-cfilter="todo">오답/미완료</button>
+        </div>
+        <label class="teacher-lbl">
+          <input type="checkbox" id="chkTeacherCodex" />
+          <span>교사용 전체 60어 열람</span>
+        </label>
+      </div>
+      <input id="codexSearch" class="codex-search" type="text" placeholder="영단어, 한글 뜻, 어근 검색 (예: inhibit, 공감, D25)..." />
+      <div id="codexList" class="codex-list"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-soft); padding-top:9px; font-size:11px; color:var(--muted);">
+        <span>LINK 36 Day (Vol.1 + Vol.2) 완전 동기화</span>
+        <button id="btnResetAll" class="util-btn" type="button">학습 기록 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       RULES MODAL (❓ 규칙)
+       ========================================================================= -->
+  <div id="rulesModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="rulesModalTitle" class="modal-title">❓ 어원 대장간 (Root-Forge) 규칙</h2>
+        <button id="closeRulesModal" class="modal-close" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="rule-list">
+        <div class="rule-item">
+          <strong>1. 의뢰서(뜻·문맥)를 보고 형태소 블록 조립</strong><br />
+          제시된 한글 뜻과 수능 독해 브릿지 문장을 보고, <strong>접두사(방향) + 어근(동작) + 접미사(품사)</strong> 블록을 모루 슬롯에 채워 <strong>🔨 단조하기 (FORGE!)</strong>를 누르세요.
+        </div>
+        <div class="rule-item">
+          <strong>2. Wordle식 슬롯 잠금 &amp; 3번의 기회 (⚒️⚒️⚒️)</strong><br />
+          단어당 3번의 단조 기회가 주어집니다. 정확히 맞춘 슬롯은 <strong>초록색으로 잠기며</strong>, 틀린 슬롯만 다시 교체해 도전할 수 있습니다.
+        </div>
+        <div class="rule-item">
+          <strong>3. 🕸️ 동계어 확장 맵 &amp; 🧪 자유 조합 대장간</strong><br />
+          단조에 성공하면 같은 어근을 공유하는 <strong>동계어 3~4개</strong>가 함께 펼쳐집니다. <strong>자유 조합 대장간</strong>에서는 14개 접두사와 16개 어근을 직접 합쳐 56개의 실제 LINK 단어를 발견할 수 있습니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PREFIX DIRECTION TAGS & COMPLETE 60-WORD LINK 36 DAY DATASET
+       ========================================================================= */
+    const PREFIX_TAGS = {
+      'in-':'[→●]', 'im-':'[→●]', 'en-':'[→●]', 'em-':'[→●]',
+      'ex-':'[●→]', 'e-':'[●→]',
+      'pre-':'[▶]', 'pro-':'[▶]',
+      're-':'[↩]', 'red-':'[↩]', 'retro-':'[↩]',
+      'con-':'[+합]', 'com-':'[+합]', 'co-':'[+합]', 'sym-':'[+합]', 'syn-':'[+합]',
+      'dis-':'[↔]', 'di-':'[↔]', 'ab-':'[↔]', 'se-':'[↔]',
+      'sub-':'[↓]', 'sup-':'[↓]', 'sus-':'[↓]', 'su-':'[↓]', 'hypo-':'[↓]', 'de-':'[↓]',
+      'super-':'[↑]', 'meta-':'[⇄]', 'trans-':'[⇄]', 'inter-':'[⇄]', 'per-':'[관통]',
+      'ob-':'[−]', 'op-':'[−]', 'contra-':'[−]', 'counter-':'[−]', 'anti-':'[−]', 'mis-':'[−]',
+      'a-':'[×]', 'an-':'[×]', 'un-':'[×]', 'ir-':'[×]',
+      'ad-':'[~쪽]', 'at-':'[~쪽]', 'ap-':'[~쪽]', 'ac-':'[~쪽]',
+      'homo-':'[동]', 'hetero-':'[이]', 'auto-':'[스스로]', 'hier-':'[신성]', 'mono-':'[하나]', 'uni-':'[하나]', 'para-':'[곁]'
+    };
+
+    const STAGE_META = [
+      { id: '1', name: 'Stage 1', sub: 'Vol.1 · S1 접두사', vCat: 'v1' },
+      { id: '2', name: 'Stage 2', sub: 'Vol.1 · S2 액션어근', vCat: 'v1' },
+      { id: '3', name: 'Stage 3', sub: 'Vol.1 · S3~4 추상·미지', vCat: 'v1' },
+      { id: '4', name: 'Stage 4', sub: 'Vol.2 · S6 6대 학문', vCat: 's6', isNew: true },
+      { id: '5', name: 'Stage 5', sub: 'Vol.2 · S7 다의어', vCat: 's7', isNew: true },
+      { id: 'mix', name: '🔥 랜덤 10제', sub: '전 범위 60어 믹스', vCat: 'mix' }
+    ];
+
+    const ITEM = (id, stage, word, split, day, pol, slotTypes, parts, meaning, clue, distractors, syn, cognates, sentence) => ({
+      id, stage, word, split, day, pol, slotTypes, parts, meaning, clue, distractors, syn, cognates, sentence
+    });
+
+    const WORDS = [
+      // ==================== Stage 1: Vol.1 STEP 1 (12 words) ====================
+      ITEM(1, 1, 'include', 'in|clude', 'Vol.1 · D01', '+', ['prefix','root'], ['in-','clude'], '포함하다', '[→●] 안으로 + 닫다',
+        [['ex-','pre-','re-'], ['pand','voke','merge']], 'contain ↔ exclude', ['exclude 배제하다','conclude 결론짓다','enclose 둘러싸다'],
+        'The new policy aims to ________ low-income families rather than leaving them out.'),
+      ITEM(2, 1, 'exclude', 'ex|clude', 'Vol.1 · D01', '−', ['prefix','root'], ['ex-','clude'], '배제하다', '[●→] 밖으로 + 닫다',
+        [['in-','con-','sub-'], ['pand','port','voke']], 'leave out ↔ include', ['include 포함하다','seclude 고립시키다','preclude 막다'],
+        'Fair rules should never ________ students who need extra help.'),
+      ITEM(3, 1, 'implicit', 'im|plic|it', 'Vol.1 · D01', '±', ['prefix','root','suffix'], ['im-','plic','-it'], '암묵적인', '[→●] 안으로 + 접힌',
+        [['ex-','re-','dis-'], ['port','press','gress'], ['-ive','-able','-ous']], 'unspoken ↔ explicit', ['explicit 명시적인','imply 암시하다','complicate 복잡하게 하다'],
+        'The rule was never stated aloud; rather, it was an ________ agreement.'),
+      ITEM(4, 1, 'explicit', 'ex|plic|it', 'Vol.1 · D01', '±', ['prefix','root','suffix'], ['ex-','plic','-it'], '명시적인', '[●→] 밖으로 + 펼친',
+        [['im-','sub-','re-'], ['clude','tract','sist'], ['-ed','-ion','-al']], 'clear, stated ↔ implicit', ['implicit 암묵적인','explain 설명하다','duplicate 복제하다'],
+        'Because the treaty was ________, both countries clearly understood their duties.'),
+      ITEM(5, 1, 'emerge', 'e|merge', 'Vol.1 · D01', '+', ['prefix','root'], ['e-','merge'], '나타나다, 부상하다', '[●→] 물 밖으로 + 잠기다',
+        [['im-','re-','sub-'], ['voke','pand','cede']], 'appear ↔ disappear', ['immerse 몰입시키다','submerge 잠수하다','emergency 비상사태'],
+        'New problems began to ________ as the city expanded rapidly.'),
+      ITEM(6, 1, 'evoke', 'e|voke', 'Vol.1 · D01', '±', ['prefix','root'], ['e-','voke'], '(감정·기억을) 불러일으키다', '[●→] 밖으로 + 부르다',
+        [['in-','pro-','re-'], ['merge','clude','port']], 'call up, arouse', ['provoke 도발하다','invoke 불러내다','vocal 목소리의'],
+        'The old photograph can ________ memories she thought she had lost.'),
+      ITEM(7, 1, 'progress', 'pro|gress', 'Vol.1 · D02', '+', ['prefix','root'], ['pro-','gress'], '진보(하다)', '[▶] 앞으로 + 걷다',
+        [['re-','de-','sub-'], ['cede','mote','tain']], 'advance ↔ regress', ['regress 퇴보하다','aggressive 공격적인','congress 의회'],
+        'Steady daily practice helps learners make real ________.'),
+      ITEM(8, 1, 'regress', 're|gress', 'Vol.1 · D02', '−', ['prefix','root'], ['re-','gress'], '퇴보하다', '[↩] 뒤로 + 걷다',
+        [['pro-','ex-','con-'], ['store','vise','cede']], 'decline ↔ progress', ['progress 진보하다','digress 벗어나다','gradual 점진적인'],
+        'Many predicted growth; however, the economy began to ________ within a year.'),
+      ITEM(9, 1, 'consensus', 'con|sens|us', 'Vol.1 · D03', '+', ['prefix','root','suffix'], ['con-','sens','-us'], '합의, 일치', '[+합] 함께 + 느낌',
+        [['dis-','re-','ab-'], ['form','tain','tract'], ['-ive','-al','-ion']], 'agreement ↔ conflict', ['consent 동의하다','dissent 반대하다','sensitive 민감한'],
+        'After months of debate, the committee finally reached a ________ on the budget.'),
+      ITEM(10, 1, 'distract', 'dis|tract', 'Vol.1 · D03', '−', ['prefix','root'], ['dis-','tract'], '산만하게 하다', '[↔] 멀리 + 끌다',
+        [['at-','con-','ex-'], ['solve','tain','form']], 'divert ↔ focus', ['attract 끌다','extract 추출하다','contract 수축하다·계약'],
+        'Phone alerts constantly ________ students rather than helping them focus.'),
+      ITEM(11, 1, 'suppress', 'sup|press', 'Vol.1 · D04', '−', ['prefix','root'], ['sup-','press'], '억누르다, 진압하다', '[↓] 아래로 + 누르다',
+        [['ex-','im-','com-'], ['form','mit','cline']], 'inhibit ↔ express', ['express 표현하다','depress 우울하게 하다','compress 압축하다'],
+        'He tried to ________ his anger, keeping his voice completely calm.'),
+      ITEM(12, 1, 'counteract', 'counter|act', 'Vol.1 · D04', '±', ['prefix','root'], ['counter-','act'], '대응하다, 상쇄하다', '[−] 맞서 + 행동하다',
+        [['inter-','trans-','de-'], ['form','mit','vene']], 'offset, neutralize', ['interact 상호작용하다','react 반응하다','counterproductive 역효과의'],
+        'Regular exercise can ________ the harmful effects of daily stress.'),
+
+      // ==================== Stage 2: Vol.1 STEP 2 (12 words) ====================
+      ITEM(13, 2, 'inspect', 'in|spect', 'Vol.1 · D05', '±', ['prefix','root'], ['in-','spect'], '점검하다', '[→●] 안을 + 보다',
+        [['pro-','retro-','su-'], ['vise','ject','duct']], 'examine', ['prospect 전망','retrospect 회고','perspective 관점'],
+        'Engineers carefully ________ the bridge before opening it to traffic.'),
+      ITEM(14, 2, 'perspective', 'per|spect|ive', 'Vol.1 · D05', '±', ['prefix','root','suffix'], ['per-','spect','-ive'], '관점', '꿰뚫어 + 봄',
+        [['pro-','in-','re-'], ['vis','duc','mit'], ['-ion','-able','-al']], 'viewpoint', ['inspect 점검하다','conspicuous 눈에 띄는','suspect 의심하다'],
+        "Seen from a child's ________, the same room can look enormous."),
+      ITEM(15, 2, 'prospect', 'pro|spect', 'Vol.1 · D05', '±', ['prefix','root'], ['pro-','spect'], '전망', '[▶] 앞을 + 봄',
+        [['retro-','in-','ex-'], ['vide','duce','ject']], 'outlook', ['retrospect 회고','inspect 점검하다','expect 기대하다'],
+        'The ________ of studying abroad excited every student in the room.'),
+      ITEM(16, 2, 'induce', 'in|duce', 'Vol.1 · D06', '±', ['prefix','root'], ['in-','duce'], '유발하다', '[→●] 안으로 + 이끌다',
+        [['re-','de-','pro-'], ['fer','ject','tain']], 'cause', ['produce 생산하다','reduce 줄이다','deduce 연역하다'],
+        'Loud noise at night can ________ stress in both humans and animals.'),
+      ITEM(17, 2, 'transfer', 'trans|fer', 'Vol.1 · D06', '±', ['prefix','root'], ['trans-','fer'], '옮기다', '[⇄] 건너 + 나르다',
+        [['in-','re-','dif-'], ['duce','mit','pose']], 'move', ['infer 추론하다','refer 언급하다','prefer 선호하다'],
+        'Skills learned in one task do not always ________ easily to another.'),
+      ITEM(18, 2, 'reject', 're|ject', 'Vol.1 · D07', '−', ['prefix','root'], ['re-','ject'], '거절하다', '[↩] 도로 + 던지다',
+        [['in-','pro-','e-'], ['mit','pose','tain']], 'refuse ↔ accept', ['project 예상하다','inject 주입하다','object 반대하다'],
+        'Far from deciding to ________ the idea, the team expanded it.'),
+      ITEM(19, 2, 'expose', 'ex|pose', 'Vol.1 · D08', '±', ['prefix','root'], ['ex-','pose'], '노출하다', '[●→] 밖에 + 놓다',
+        [['im-','op-','pro-'], ['sist','mit','pel']], 'reveal ↔ conceal', ['impose 부과하다','oppose 반대하다','compose 구성하다'],
+        'Early travel can ________ young learners to diverse cultures.'),
+      ITEM(20, 2, 'persist', 'per|sist', 'Vol.1 · D08', '±', ['prefix','root'], ['per-','sist'], '지속하다', '끝까지 + 서 있다',
+        [['re-','in-','con-'], ['pose','tain','tract']], 'continue ↔ quit', ['resist 저항하다','consist 이루어지다','assist 돕다'],
+        'Although early attempts failed, she chose to ________ until the method worked.'),
+      ITEM(21, 2, 'retain', 're|tain', 'Vol.1 · D09', '+', ['prefix','root'], ['re-','tain'], '보유하다, 유지하다', '[↩] 뒤에서 + 붙들다',
+        [['con-','ab-','de-'], ['cept','ceive','tract']], 'keep ↔ lose', ['contain 포함하다','maintain 유지하다','sustain 지속하다'],
+        'Memories fade over time, yet we ________ the feelings attached to them.'),
+      ITEM(22, 2, 'perceive', 'per|ceive', 'Vol.1 · D09', '±', ['prefix','root'], ['per-','ceive'], '인지하다', '완전히 + 붙잡다',
+        [['de-','con-','re-'], ['tain','spect','dict']], 'recognize', ['deceive 속이다','conceive 구상하다','concept 개념'],
+        'We often ________ what we expect rather than what is actually there.'),
+      ITEM(23, 2, 'attract', 'at|tract', 'Vol.1 · D10', '+', ['prefix','root'], ['at-','tract'], '마음을 끌다', '[~쪽] ~쪽으로 + 끌다',
+        [['dis-','ex-','sub-'], ['pel','press','vert']], 'draw ↔ repel', ['distract 산만하게 하다','extract 추출하다','abstract 추상적인'],
+        'Rewards naturally ________ people, whereas force merely compels them.'),
+      ITEM(24, 2, 'contradict', 'contra|dict', 'Vol.1 · D12', '−', ['prefix','root'], ['contra-','dict'], '모순되다, 반박하다', '[−] 반대로 + 말하다',
+        [['pre-','in-','de-'], ['scribe','vert','press']], 'oppose ↔ confirm', ['predict 예측하다','verdict 평결','dictate 지시하다'],
+        'His actions ________ his words: he praises honesty but often lies.'),
+
+      // ==================== Stage 3: Vol.1 STEP 3~4 (12 words) ====================
+      ITEM(25, 3, 'obstruct', 'ob|struct', 'Vol.1 · D13', '−', ['prefix','root'], ['ob-','struct'], '방해하다', '[−] 맞서 앞에 + 쌓다',
+        [['con-','de-','in-'], ['fect','flu','mut']], 'block', ['construct 건설하다','destruction 파괴','instruct 가르치다'],
+        'Far from helping, too many strict rules may ________ creative work.'),
+      ITEM(26, 3, 'superfluous', 'super|flu|ous', 'Vol.1 · D14', '−', ['prefix','root','suffix'], ['super-','flu','-ous'], '불필요한', '[↑] 넘쳐 + 흐르는',
+        [['in-','af-','re-'], ['mut','cred','val'], ['-ent','-able','-ive']], 'unnecessary ↔ essential', ['fluent 유창한','influence 영향','fluctuate 오르내리다'],
+        'Good writing cuts ________ words so that the main idea stands out.'),
+      ITEM(27, 3, 'credible', 'cred|ible', 'Vol.1 · D15', '+', ['root','suffix'], ['cred','-ible'], '신뢰할 만한', '믿을 + 수 있는',
+        [['val','sens','equ'], ['-ous','-ive','-al']], 'reliable ↔ doubtful', ['credit 신용·공로','incredible 놀라운','credibility 신뢰성'],
+        'A claim may sound ________, yet it is not valid without evidence.'),
+      ITEM(28, 3, 'evaluate', 'e|valu|ate', 'Vol.1 · D15', '±', ['prefix','root','suffix'], ['e-','valu','-ate'], '평가하다', '[●→] 가치를 + 끌어내다',
+        [['in-','pre-','de-'], ['cred','cogn','equ'], ['-ible','-ity','-ous']], 'assess', ['value 가치','valid 타당한','equivalent 동등한'],
+        'We should ________ a source by its evidence rather than its popularity.'),
+      ITEM(29, 3, 'consent', 'con|sent', 'Vol.1 · D16', '+', ['prefix','root'], ['con-','sent'], '동의(하다)', '[+합] 함께 + 느낌',
+        [['dis-','re-','in-'], ['cogn','gnore','val']], 'agree ↔ refuse', ['dissent 반대','resent 분개하다','consensus 합의'],
+        "Researchers need the participants' written ________ before the study."),
+      ITEM(30, 3, 'dissent', 'dis|sent', 'Vol.1 · D16', '±', ['prefix','root'], ['dis-','sent'], '반대 (의견)', '[↔] 따로 + 느낌',
+        [['con-','re-','pre-'], ['par','nov','chron']], 'disagreement ↔ consent', ['consent 동의','sensible 합리적인','sensitive 민감한'],
+        'A healthy group welcomes honest ________ instead of ignoring it.'),
+      ITEM(31, 3, 'disparity', 'dis|par|ity', 'Vol.1 · D17', '−', ['prefix','root','suffix'], ['dis-','par','-ity'], '격차', '[↔] 같지 + 않음',
+        [['com-','ad-','in-'], ['equ','nov','temp'], ['-ate','-al','-ous']], 'gap', ['compare 비교하다','equal 동등한','adequate 충분한'],
+        'Wages rose only for top earners, widening the income ________.'),
+      ITEM(32, 3, 'innovate', 'in|nov|ate', 'Vol.1 · D17', '+', ['prefix','root','suffix'], ['in-','nov','-ate'], '혁신하다', '[→●] 새것을 + 들이다',
+        [['re-','con-','dis-'], ['chron','temp','equ'], ['-el','-ic','-ary']], 'create new ↔ imitate', ['novel 참신한','renovate 보수하다','novice 초보자'],
+        'To ________ is not merely to copy an old design with new materials.'),
+      ITEM(33, 3, 'unpredictable', 'un|predict|able', 'Vol.1 · D20', '±', ['prefix','root','suffix'], ['un-','predict','-able'], '예측 불가능한', '[×] 아닌 + 미리 말함 + 가능한',
+        [['ir-','dis-','mis-'], ['reverse','compare','depend'], ['-ive','-ion','-ize']], 'uncertain ↔ predictable', ['predict 예측하다','contradict 모순되다','verdict 평결'],
+        'Mountain weather is notoriously ________, changing within minutes.'),
+      ITEM(34, 3, 'irreversible', 'ir|revers|ible', 'Vol.1 · D20', '−', ['prefix','root','suffix'], ['ir-','revers','-ible'], '되돌릴 수 없는', '[×] 아닌 + 뒤로 돌림 + 가능한',
+        [['un-','dis-','over-'], ['predict','dispens','gener'], ['-ive','-ance','-ly']], 'permanent ↔ reversible', ['reverse 뒤집다','convert 전환하다','diverse 다양한'],
+        'Because the coral damage was ________, it could not be easily repaired.'),
+      ITEM(35, 3, 'counterproductive', 'counter|product|ive', 'Vol.1 · D20', '−', ['prefix','root','suffix'], ['counter-','product','-ive'], '역효과의', '[−] 맞서 + 생산하는',
+        [['inter-','over-','extra-'], ['depend','interpret','human'], ['-able','-ion','-ize']], 'backfiring ↔ productive', ['produce 생산하다','counteract 상쇄하다','induce 유발하다'],
+        'Harsh punishment that increases bad behavior is clearly ________.'),
+      ITEM(36, 3, 'interdependence', 'inter|depend|ence', 'Vol.1 · D20', '±', ['prefix','root','suffix'], ['inter-','depend','-ence'], '상호 의존', '[⇄] 사이에서 + 매달림(의존)',
+        [['counter-','sub-','mis-'], ['interpret','divers','predict'], ['-able','-ize','-ous']], 'mutual reliance', ['depend on 의존하다','independent 독립적인','suspend 중단하다'],
+        'Global trade creates ________, so nations rely closely on one another.'),
+
+      // ==================== Stage 4: Vol.2 STEP 6 · 6대 학문 (12 words) ====================
+      ITEM(37, 4, 'empathy', 'em|path|y', 'Vol.2 · D25 · 인지·심리', '+', ['prefix','root','suffix'], ['em-','path','-y'], '공감, 감정이입', '[→●] 상대 안으로 + 느낌',
+        [['a-','anti-','sym-'], ['psych','mem','hib'], ['-ology','-ia','-ic']], 'understanding ↔ apathy', ['apathy 무관심','antipathy 반감','pathology 병리학'],
+        "True ________ requires stepping into another person's shoes."),
+      ITEM(38, 4, 'apathy', 'a|path|y', 'Vol.2 · D25 · 인지·심리', '−', ['prefix','root','suffix'], ['a-','path','-y'], '무관심, 냉담', '[×] 느낌 + 없음',
+        [['em-','anti-','pro-'], ['mnes','cogn','hib'], ['-ology','-ic','-ate']], 'indifference ↔ empathy', ['empathy 공감','antipathy 반감','sympathy 동정'],
+        'Voter ________ rose as citizens felt their voices changed nothing.'),
+      ITEM(39, 4, 'inhibit', 'in|hib|it', 'Vol.2 · D25 · 인지·심리', '−', ['prefix','root','suffix'], ['in-','hib','-it'], '억제하다, 방해하다', '[→●] 안에서 + 붙잡음',
+        [['ex-','pro-','re-'], ['path','mem','volv'], ['-ion','-ive','-y']], 'restrain ↔ foster', ['exhibit 전시하다','prohibit 금지하다','habit 습관'],
+        'Constant fear of criticism can ________ students from asking bold questions.'),
+      ITEM(40, 4, 'symbiosis', 'sym|bio|sis', 'Vol.2 · D26 · 생태·진화', '+', ['prefix','root','suffix'], ['sym-','bio','-sis'], '공생 (관계)', '[+합] 함께 + 삶',
+        [['anti-','auto-','pan-'], ['eco','gen','volv'], ['-logy','-tic','-sphere']], 'mutualism', ['biosphere 생물권','antibiotic 항생제','biography 전기'],
+        'Coral and tiny algae live in ________, trading shelter for nutrients.'),
+      ITEM(41, 4, 'homogeneous', 'homo|gen|eous', 'Vol.2 · D26 · 생태·진화', '±', ['prefix','root','suffix'], ['homo-','gen','-eous'], '동질적인, 획일적인', '[동] 같은 + 종족',
+        [['hetero-','mono-','uni-'], ['bio','eco','morph'], ['-ic','-sis','-ate']], 'uniform ↔ heterogeneous', ['heterogeneous 이질적인','generate 발생시키다','indigenous 토착의'],
+        'A ________ crop field looks neat, yet a single pest can destroy it fast.'),
+      ITEM(42, 4, 'heterogeneous', 'hetero|gen|eous', 'Vol.2 · D26 · 생태·진화', '±', ['prefix','root','suffix'], ['hetero-','gen','-eous'], '이질적인, 다양한', '[이] 다른 + 종족',
+        [['homo-','auto-','epi-'], ['volv','nom','thes'], ['-y','-ic','-ion']], 'diverse ↔ homogeneous', ['homogeneous 동질적인','generate 창출하다','genetics 유전학'],
+        'A ________ forest recovers much better from disease than a single-crop farm.'),
+      ITEM(43, 4, 'autonomy', 'auto|nom|y', 'Vol.2 · D27 · 경제·행동', '+', ['prefix','root','suffix'], ['auto-','nom','-y'], '자율성, 자치', '스스로 + 법칙 세움',
+        [['eco-','astro-','mono-'], ['tribut','sum','und'], ['-ic','-ate','-ive']], 'independence', ['economy 경제','astronomy 천문학','autonomous 자율적인'],
+        'When managers micromanage every step, employees lose ________.'),
+      ITEM(44, 4, 'redundant', 'red|und|ant', 'Vol.2 · D27 · 경제·행동', '−', ['prefix','root','suffix'], ['red-','und','-ant'], '불필요한, 중복된', '[↩] 물결이 + 거듭 넘침',
+        [['ab-','in-','ex-'], ['nom','empt','tribut'], ['-ive','-ic','-y']], 'superfluous ↔ essential', ['abundant 풍부한','inundate 쇄도하다','undulate 물결치다'],
+        'Clean editing cuts ________ sentences that repeat the exact same point.'),
+      ITEM(45, 4, 'hypothesis', 'hypo|thes|is', 'Vol.2 · D28 · 과학·실험', '±', ['prefix','root','suffix'], ['hypo-','thes','-is'], '가설', '[↓] 아래에 놓은 + 전제',
+        [['syn-','anti-','para-'], ['metr','mens','ver'], ['-y','-ic','-al']], 'assumption', ['synthesis 종합','antithesis 정반대','thesis 논제'],
+        'A bold ________ remains a mere guess until real data verify it.'),
+      ITEM(46, 4, 'empirical', 'empir|ical', 'Vol.2 · D28 · 과학·실험', '+', ['root','suffix'], ['empir','-ical'], '경험적인, 실증적인', '직접 시도·경험 + 형용사',
+        [['vari','ver','mens'], ['-ous','-able','-ive']], 'evidence-based ↔ theoretical', ['experiment 실험','experience 경험','expert 전문가'],
+        'Without ________ evidence, even a clever theory cannot stand.'),
+      ITEM(47, 4, 'hierarchy', 'hier|arch|y', 'Vol.2 · D29 · 사회·정치', '±', ['prefix','root','suffix'], ['hier-','arch','-y'], '위계, 계층제', '신성한 + 지배 서열',
+        [['an-','mon-','demo-'], ['cracy','civ','dem'], ['-ic','-ize','-ation']], 'ranking ↔ flat', ['anarchy 무정부','monarch 군주','patriarchy 가부장제'],
+        'Strict ________ speeds up military orders, whereas flat teams aid debate.'),
+      ITEM(48, 4, 'metamorphosis', 'meta|morph|osis', 'Vol.2 · D30 · 철학·예술', '±', ['prefix','root','suffix'], ['meta-','morph','-osis'], '변태, 완전한 탈바꿈', '[⇄] 모양이 + 완전히 바뀜',
+        [['uni-','a-','dia-'], ['aesthet','log','phon'], ['-y','-ic','-ue']], 'transformation', ['amorphous 무정형의','morphology 형태학','uniform 획일적인'],
+        'The caterpillar underwent a complete ________ into a butterfly.'),
+
+      // ==================== Stage 5: Vol.2 STEP 7 · 킬러 다의어 분기 (12 words) ====================
+      ITEM(49, 5, 'address', 'ad|dress', 'Vol.2 · D31 · 다의어', '±', ['prefix','root'], ['ad-','dress'], '(문제를) 다루다·해결하다 / 연설하다', '정면으로 향함 → ① 주소 → ② 연설 → ③ 문제 해결',
+        [['con-','sub-','im-'], ['duct','ject','pose']], 'tackle, deal with', ['direct 향하다','redirect 돌리다','directive 지침'],
+        'The mayor promised to ________ the housing shortage right away.'),
+      ITEM(50, 5, 'compromise', 'com|pro|mise', 'Vol.2 · D31 · 다의어', '−', ['prefix','root','suffix'], ['com-','pro','-mise'], '(원칙·안전을) 훼손하다, 위태롭게 하다', '서로 양보해 약속 → ① 타협 → ② 안전·원칙 깎아 먹음',
+        [['dis-','sub-','ad-'], ['pos','duc','ject'], ['-mit','-tract','-serve']], 'undermine, endanger', ['promise 약속','dismiss 묵살하다','submit 굴복하다'],
+        'Cutting corners to save money can ________ passenger safety.'),
+      ITEM(51, 5, 'observe', 'ob|serve', 'Vol.2 · D32 · 다의어', '+', ['prefix','root'], ['ob-','serve'], '(법·규칙을) 준수하다 / 언급하다', '유심히 지켜봄 → ① 관찰 → ② 규칙 준수 → ③ 언급',
+        [['re-','con-','pre-'], ['tain','count','meas']], 'obey, follow', ['reserve 비축·보류','preserve 보존하다','conserve 아끼다'],
+        'Traffic rules save lives only when drivers willingly ________ them.'),
+      ITEM(52, 5, 'appreciate', 'ap|preci|ate', 'Vol.2 · D32 · 다의어', '+', ['prefix','root','suffix'], ['ap-','preci','-ate'], '진가를 인정하다 / 가치가 오르다', '제값을 매겨 줌 → ① 감사 → ② 진가 인정 → ③ 가치 상승',
+        [['ac-','de-','re-'], ['serv','cred','mens'], ['-ible','-ive','-ion']], 'value / rise in value', ['precious 귀중한','price 가격','depreciate 가치가 떨어지다'],
+        'Homes near the new park tend to ________ steadily over time.'),
+      ITEM(53, 5, 'contain', 'con|tain', 'Vol.2 · D32 · 다의어', '±', ['prefix','root'], ['con-','tain'], '(감정·화재·질병을) 억제·봉쇄하다', '울타리 안에 꽉 쥠 → ① 포함 → ② 확산 봉쇄·억제',
+        [['main-','sus-','re-'], ['serve','tract','charge']], 'control, restrain', ['maintain 주장·유지','sustain 피해 입다·지탱','retain 보유'],
+        'Firefighters worked all night to ________ the wildfire before it reached town.'),
+      ITEM(54, 5, 'discharge', 'dis|charge', 'Vol.2 · D33 · 다의어', '±', ['prefix','root'], ['dis-','charge'], '배출하다 / 퇴원시키다 / 이행하다', '실었던 짐을 밖으로 뺌 → ① 방전 → ② 오수 배출 → ③ 퇴원·이행',
+        [['re-','en-','over-'], ['tract','liver','strain']], 'release, emit', ['charge 청구·기소·책임','recharge 재충전','surcharge 추가 요금'],
+        'The factory was heavily fined for choosing to ________ waste into the river.'),
+      ITEM(55, 5, 'discriminate', 'dis|crimin|ate', 'Vol.2 · D34 · 다의어', '±', ['prefix','root','suffix'], ['dis-','crimin','-ate'], '(미세한 차이를) 구별·식별하다', '둘 사이에 선을 그어 나눔 → ① 차별 → ② 정밀 식별',
+        [['in-','re-','ex-'], ['cipl','fac','termin'], ['-al','-ity','-ive']], 'distinguish A from B', ['critical 결정적인','crisis 위기','criterion 기준'],
+        'Infants can ________ subtle speech sounds that adults barely hear.'),
+      ITEM(56, 5, 'discipline', 'dis|cipl|ine', 'Vol.2 · D34 · 다의어', '±', ['prefix','root','suffix'], ['dis-','cipl','-ine'], '학문 분야 / 자제력 / 규율', '제자를 다듬는 틀 → ① 규율 → ② 자제력 → ③ 학문 분야',
+        [['con-','ex-','sub-'], ['crimin','fac','stat'], ['-ate','-ity','-al']], 'academic field / self-control', ['disciple 제자','disciplinary 학문의·징계의','self-discipline 자제력'],
+        'Breakthroughs often occur when scholars bridge two distant ________s.'),
+      ITEM(57, 5, 'reflect', 're|flect', 'Vol.2 · D36 · 다의어', '±', ['prefix','root'], ['re-','flect'], '반영하다 / 깊이 숙고하다', '부딪혀 되돌아 꺾임 → ① 빛 반사 → ② 반영 → ③ 숙고',
+        [['in-','de-','ex-'], ['pend','tribut','gage']], 'mirror / ponder', ['flexible 유연한','deflect 빗나가게 하다','reflection 숙고·반사'],
+        'Take ten quiet minutes each evening to ________ on your mistakes.'),
+      ITEM(58, 5, 'suspend', 'sus|pend', 'Vol.2 · D36 · 다의어', '−', ['prefix','root'], ['sus-','pend'], '(활동을) 일시 중단하다 / 정직시키다', '아래로 공중에 매달아 둠 → ① 매달다 → ② 일시 중단',
+        [['de-','ex-','re-'], ['flect','cut','tribut']], 'temporarily stop, halt', ['depend 의존하다','pending 미결의','impending 임박한'],
+        'Heavy snow forced the city to ________ all bus services until noon.'),
+      ITEM(59, 5, 'attribute', 'at|tribut|e', 'Vol.2 · D36 · 다의어', '±', ['prefix','root','suffix'], ['at-','tribut','-e'], '(동) ~탓으로 돌리다 / (명) 속성', '[~쪽] 몫을 돌림 → ① 원인 돌리기 → ② 본래 속성',
+        [['dis-','con-','re-'], ['sum','pend','flect'], ['-ion','-ive','-ary']], 'credit to / trait', ['distribute 분배하다','contribute 기여하다','tributary 지류'],
+        'People often ________ their own success to skill, yet blame failure on luck.'),
+      ITEM(60, 5, 'exercise', 'ex|erc|ise', 'Vol.2 · D36 · 다의어', '+', ['prefix','root','suffix'], ['ex-','erc','-ise'], '(권리·권력·통제력을) 행사·발휘하다', '묶인 힘을 밖으로 풂 → ① 운동 → ② 권리·권력 행사',
+        [['in-','re-','sub-'], ['ecut','gage','pend'], ['-ate','-ity','-ion']], 'use, exert', ['exert 발휘하다','execute 실행하다','coerce 강요하다'],
+        'Citizens in a democracy must actively ________ their right to vote.')
+    ];
+
+    /* =========================================================================
+       2. SANDBOX LAB DATA (14 PREFIXES x 16 ROOTS -> 56 REAL LINK WORDS)
+       ========================================================================= */
+    const SB_PREFIXES = [
+      { id: 'in',    label: 'in-/im-',    gloss: '안으로' },
+      { id: 'ex',    label: 'ex-/e-',     gloss: '밖으로' },
+      { id: 'pre',   label: 'pre-',       gloss: '미리' },
+      { id: 'pro',   label: 'pro-',       gloss: '앞으로' },
+      { id: 're',    label: 're-',        gloss: '뒤로·다시' },
+      { id: 'con',   label: 'con-/com-',  gloss: '함께' },
+      { id: 'dis',   label: 'dis-/di-',   gloss: '따로·멀리' },
+      { id: 'sub',   label: 'sub-/sup-',  gloss: '아래로' },
+      { id: 'trans', label: 'trans-',     gloss: '건너서' },
+      { id: 'inter', label: 'inter-',     gloss: '사이에' },
+      { id: 'de',    label: 'de-',        gloss: '아래·제거' },
+      { id: 'ob',    label: 'ob-/op-',    gloss: '맞서' },
+      { id: 'sym',   label: 'sym-/syn-',  gloss: '함께' },
+      { id: 'a',     label: 'a-/an-',     gloss: '없음(부정)' }
+    ];
+
+    const SB_ROOTS = [
+      { id: 'clude',  label: 'clude',      gloss: '닫다' },
+      { id: 'spect',  label: 'spect',      gloss: '보다' },
+      { id: 'duce',   label: 'duc/duce',   gloss: '이끌다' },
+      { id: 'fer',    label: 'fer',        gloss: '나르다' },
+      { id: 'ject',   label: 'ject',       gloss: '던지다' },
+      { id: 'mit',    label: 'mit/miss',   gloss: '보내다' },
+      { id: 'pose',   label: 'pos/pose',   gloss: '놓다' },
+      { id: 'sist',   label: 'sist',       gloss: '서다' },
+      { id: 'tain',   label: 'tain',       gloss: '붙잡다' },
+      { id: 'tract',  label: 'tract',      gloss: '끌다' },
+      { id: 'press',  label: 'press',      gloss: '누르다' },
+      { id: 'vert',   label: 'vert/verse', gloss: '돌리다' },
+      { id: 'dict',   label: 'dict',       gloss: '말하다' },
+      { id: 'pathy',  label: 'path/pathy', gloss: '느끼다' },
+      { id: 'volve',  label: 'volv/volve', gloss: '굴리다' },
+      { id: 'hibit',  label: 'hibit',      gloss: '붙잡아 두다' }
+    ];
+
+    const SB_COMBOS = {
+      'in+clude':    { w: 'include',    split: 'in|clude',    day: 'D01', m: '포함하다' },
+      'ex+clude':    { w: 'exclude',    split: 'ex|clude',    day: 'D01', m: '배제하다' },
+      'in+spect':    { w: 'inspect',    split: 'in|spect',    day: 'D05', m: '점검하다' },
+      'pro+spect':   { w: 'prospect',   split: 'pro|spect',   day: 'D05', m: '전망' },
+      'sub+spect':   { w: 'suspect',    split: 'su|spect',    day: 'D05', m: '의심하다' },
+      'in+duce':     { w: 'induce',     split: 'in|duce',     day: 'D06', m: '유발하다' },
+      'pro+duce':    { w: 'produce',    split: 'pro|duce',    day: 'D06', m: '생산하다' },
+      're+duce':     { w: 'reduce',     split: 're|duce',     day: 'D06', m: '줄이다' },
+      'de+duce':     { w: 'deduce',     split: 'de|duce',     day: 'D06', m: '연역하다' },
+      'con+duce':    { w: 'conduct',    split: 'con|duct',    day: 'D06·D31', m: '수행·지휘하다 / 전도하다' },
+      'trans+fer':   { w: 'transfer',   split: 'trans|fer',   day: 'D06', m: '옮기다' },
+      'in+fer':      { w: 'infer',      split: 'in|fer',      day: 'D06', m: '추론하다' },
+      're+fer':      { w: 'refer',      split: 're|fer',      day: 'D06', m: '언급·참조하다' },
+      'pre+fer':     { w: 'prefer',     split: 'pre|fer',     day: 'D06', m: '선호하다' },
+      'dis+fer':     { w: 'differ',     split: 'dif|fer',     day: 'D06', m: '다르다' },
+      'con+fer':     { w: 'confer',     split: 'con|fer',     day: 'D06', m: '협의·수여하다' },
+      'sub+fer':     { w: 'suffer',     split: 'suf|fer',     day: 'D06', m: '고통받다' },
+      're+ject':     { w: 'reject',     split: 're|ject',     day: 'D07', m: '거절하다' },
+      'ob+ject':     { w: 'object',     split: 'ob|ject',     day: 'D07·D31', m: '반대하다 / 물체' },
+      'sub+ject':    { w: 'subject',    split: 'sub|ject',    day: 'D07·D31', m: '피험자 / 주제 / 겪기 쉬운' },
+      'pro+ject':    { w: 'project',    split: 'pro|ject',    day: 'D07·D31', m: '추정·예상하다 / 투사하다' },
+      'in+ject':     { w: 'inject',     split: 'in|ject',     day: 'D07', m: '주입하다' },
+      'ex+ject':     { w: 'eject',      split: 'e|ject',      day: 'D07', m: '쫓아내다' },
+      'inter+ject':  { w: 'interject',  split: 'inter|ject',  day: 'D07', m: '끼어들어 말하다' },
+      'sub+mit':     { w: 'submit',     split: 'sub|mit',     day: 'D07·D31', m: '제출하다 / 굴복하다' },
+      'trans+mit':   { w: 'transmit',   split: 'trans|mit',   day: 'D04·D07', m: '전송·전파하다' },
+      'dis+mit':     { w: 'dismiss',    split: 'dis|miss',    day: 'D07·D31', m: '묵살·일축하다 / 해고하다' },
+      'ex+mit':      { w: 'emit',       split: 'e|mit',       day: 'D07', m: '방출하다' },
+      'con+pose':    { w: 'compose',    split: 'com|pose',    day: 'D08', m: '구성·작곡하다' },
+      'ex+pose':     { w: 'expose',     split: 'ex|pose',     day: 'D08', m: '노출하다' },
+      'in+pose':     { w: 'impose',     split: 'im|pose',     day: 'D08·D31', m: '부과하다 / 강요하다' },
+      'ob+pose':     { w: 'oppose',     split: 'op|pose',     day: 'D08', m: '반대하다' },
+      'pro+pose':    { w: 'propose',    split: 'pro|pose',    day: 'D08', m: '제안하다' },
+      'dis+pose':    { w: 'dispose',    split: 'dis|pose',    day: 'D08·D31', m: '배치하다 / 처분하다(of)' },
+      're+sist':     { w: 'resist',     split: 're|sist',     day: 'D08', m: '저항하다' },
+      'con+sist':    { w: 'consist',    split: 'con|sist',    day: 'D08', m: '이루어지다(of)' },
+      'in+sist':     { w: 'insist',     split: 'in|sist',     day: 'D08', m: '고집·주장하다' },
+      'con+tain':    { w: 'contain',    split: 'con|tain',    day: 'D09·D32', m: '포함하다 / 억제·봉쇄하다' },
+      're+tain':     { w: 'retain',     split: 're|tain',     day: 'D02·D09', m: '보유하다, 유지하다' },
+      'sub+tain':    { w: 'sustain',    split: 'sus|tain',    day: 'D09·D32', m: '지속하다 / 피해를 입다' },
+      'de+tain':     { w: 'detain',     split: 'de|tain',     day: 'D09', m: '구금하다' },
+      'dis+tract':   { w: 'distract',   split: 'dis|tract',   day: 'D03·D10', m: '산만하게 하다' },
+      'ex+tract':    { w: 'extract',    split: 'ex|tract',    day: 'D10', m: '추출하다' },
+      'con+tract':   { w: 'contract',   split: 'con|tract',   day: 'D10·D33', m: '수축하다 / 계약 / 병에 걸리다' },
+      'sub+tract':   { w: 'subtract',   split: 'sub|tract',   day: 'D10', m: '빼다' },
+      'ex+press':    { w: 'express',    split: 'ex|press',    day: 'D11', m: '표현하다' },
+      'in+press':    { w: 'impress',    split: 'im|press',    day: 'D11', m: '감명을 주다' },
+      'de+press':    { w: 'depress',    split: 'de|press',    day: 'D11', m: '우울하게 하다' },
+      'sub+press':   { w: 'suppress',   split: 'sup|press',   day: 'D04·D11', m: '억누르다, 진압하다' },
+      'con+press':   { w: 'compress',   split: 'com|press',   day: 'D11', m: '압축하다' },
+      'ob+press':    { w: 'oppress',    split: 'op|press',    day: 'D11', m: '탄압하다' },
+      'con+vert':    { w: 'convert',    split: 'con|vert',    day: 'D11', m: '전환하다' },
+      'dis+vert':    { w: 'divert',     split: 'di|vert',     day: 'D11', m: '(관심을) 돌리다' },
+      're+vert':     { w: 'reverse',    split: 're|verse',    day: 'D11', m: '뒤집다' },
+      'pre+dict':    { w: 'predict',    split: 'pre|dict',    day: 'D02·D12', m: '예측하다' },
+      'sym+pathy':   { w: 'sympathy',   split: 'sym|pathy',   day: 'D03', m: '동정, 공감' },
+      'in+pathy':    { w: 'empathy',    split: 'em|path|y',   day: 'D25', m: '공감, 감정이입' },
+      'a+pathy':     { w: 'apathy',     split: 'a|path|y',    day: 'D25', m: '무관심, 냉담' },
+      'ex+volve':    { w: 'evolve',     split: 'e|volve',     day: 'D26', m: '진화하다, 발전하다' },
+      'in+volve':    { w: 'involve',    split: 'in|volve',    day: 'D26', m: '포함하다, 관련시키다' },
+      're+volve':    { w: 'revolve',    split: 're|volve',    day: 'D26', m: '회전하다, 중심이 되다' },
+      'in+hibit':    { w: 'inhibit',    split: 'in|hib|it',   day: 'D25', m: '억제하다, 방해하다' },
+      'ex+hibit':    { w: 'exhibit',    split: 'ex|hib|it',   day: 'D25', m: '전시하다, 보이다' },
+      'pro+hibit':   { w: 'prohibit',   split: 'pro|hib|it',  day: 'D25', m: '금지하다' }
+    };
+    const SB_TOTAL = Object.keys(SB_COMBOS).length;
+
+    /* =========================================================================
+       3. PERSISTENCE (localStorage: zebra_root_forge_v1) & STATE
+       ========================================================================= */
+    const STORE_KEY = 'zebra_root_forge_v1';
+    let store = {
+      darkMode: false,
+      forgedIds: {},
+      missedIds: [],
+      stageBest: {},
+      mixStreak: 0,
+      mixBest: 0,
+      sandboxFound: []
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      store = {
+        darkMode: Boolean(saved.darkMode),
+        forgedIds: saved.forgedIds || {},
+        missedIds: Array.isArray(saved.missedIds) ? saved.missedIds : [],
+        stageBest: saved.stageBest || {},
+        mixStreak: Number(saved.mixStreak || 0),
+        mixBest: Number(saved.mixBest || 0),
+        sandboxFound: Array.isArray(saved.sandboxFound) ? saved.sandboxFound : []
+      };
+    } catch (e) {}
+
+    function saveStore() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+    }
+
+    const app = {
+      mode: 'mission',       // 'mission' | 'sandbox'
+      soundOn: false,
+      audioCtx: null,
+      hintModeOn: true,
+      stageId: '1',          // '1'..'5' | 'mix'
+      isRetryRun: false,
+      queue: [],
+      qIdx: 0,
+      combo: 0,
+      maxCombo: 0,
+      runCorrect: 0,
+      runMissed: [],
+      attemptsLeft: 3,
+      placed: [],            // array of strings or null
+      locked: [],            // array of booleans
+      trayChoices: [],       // array of arrays (shuffled 4 choices per slot)
+      hintStep: 0,           // 0 | 1 | 2
+      phase: 'playing',      // 'playing' | 'resolved'
+
+      // Sandbox
+      sbPrefix: null,
+      sbRoot: null,
+
+      // Codex
+      codexFilter: 'all',
+      codexSearch: '',
+      teacherCodex: false,
+      resetConfirm: false
+    };
+
+    /* =========================================================================
+       4. WEB AUDIO API METALLIC ANVIL SFX (OFF BY DEFAULT)
+       ========================================================================= */
+    function playSFX(kind) {
+      if (!app.soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!app.audioCtx) app.audioCtx = new AC();
+        if (app.audioCtx.state === 'suspended') app.audioCtx.resume();
+        const now = app.audioCtx.currentTime;
+        const tone = (freq, start, dur, vol = 0.06, type = 'triangle') => {
+          const osc = app.audioCtx.createOscillator();
+          const g = app.audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, start);
+          g.gain.setValueAtTime(0.001, start);
+          g.gain.exponentialRampToValueAtTime(vol, start + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          osc.connect(g);
+          g.connect(app.audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        };
+        if (kind === 'tap') tone(560, now, 0.06, 0.04, 'triangle');
+        else if (kind === 'forge') {
+          // Metallic anvil strike + bright chime
+          tone(880, now, 0.16, 0.07, 'triangle');
+          tone(1318.5, now + 0.05, 0.24, 0.06, 'sine');
+          tone(1760, now + 0.1, 0.28, 0.045, 'sine');
+        } else if (kind === 'err') {
+          tone(210, now, 0.12, 0.055, 'sawtooth');
+          tone(170, now + 0.09, 0.15, 0.045, 'sawtooth');
+        }
+      } catch (e) {}
+    }
+
+    let toastRef = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastRef);
+      toastRef = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatSplit(s) {
+      return s.replace(/\|/g, '<span class="bar">|</span>');
+    }
+
+    function triggerSparks() {
+      const layer = document.getElementById('sparkLayer');
+      if (!layer) return;
+      layer.innerHTML = '';
+      for (let i = 0; i < 16; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'spark';
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() * 0.3);
+        const dist = 55 + Math.random() * 75;
+        sp.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        sp.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        sp.style.background = i % 2 === 0 ? '#f59e0b' : '#34d399';
+        layer.appendChild(sp);
+      }
+      setTimeout(() => { layer.innerHTML = ''; }, 700);
+    }
+
+    /* =========================================================================
+       5. MISSION FORGE ENGINE
+       ========================================================================= */
+    function renderMasteryAndStages() {
+      const forgedCount = Object.keys(store.forgedIds).length;
+      const pct = Math.round((forgedCount / WORDS.length) * 100);
+      document.getElementById('masteryText').textContent = `${forgedCount} / ${WORDS.length} (${pct}%)`;
+      document.getElementById('masteryFill').style.width = `${pct}%`;
+
+      document.getElementById('stageGrid').innerHTML = STAGE_META.map(sm => {
+        const isActive = app.stageId === sm.id;
+        if (sm.id === 'mix') {
+          return `
+            <button type="button" class="stage-pill ${isActive ? 'active' : ''}" data-stage="mix">
+              <span class="sp-name">${sm.name}</span>
+              <span class="sp-sub">연승 ${store.mixStreak} (최고 ${store.mixBest})</span>
+            </button>
+          `;
+        }
+        const stWords = WORDS.filter(w => String(w.stage) === sm.id);
+        const doneCnt = stWords.filter(w => store.forgedIds[w.id]).length;
+        const best = store.stageBest[sm.id];
+        const icon = best?.perfect ? '👑' : (best?.cleared ? '✓' : '');
+        return `
+          <button type="button" class="stage-pill ${best?.cleared ? 'cleared' : ''} ${isActive ? 'active' : ''}" data-stage="${sm.id}">
+            <span class="sp-name">${sm.name} ${sm.isNew ? '<span class="new-chip">NEW</span>' : ''} ${icon}</span>
+            <span class="sp-sub">${sm.sub} (${doneCnt}/12)</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function startStage(stageId, customPool = null, isRetry = false) {
+      app.stageId = stageId;
+      app.isRetryRun = isRetry;
+      if (customPool) {
+        app.queue = shuffle(customPool);
+      } else if (stageId === 'mix') {
+        app.queue = shuffle(WORDS).slice(0, 10);
+      } else {
+        app.queue = WORDS.filter(w => String(w.stage) === stageId);
+      }
+      app.qIdx = 0;
+      app.combo = 0;
+      app.maxCombo = 0;
+      app.runCorrect = 0;
+      app.runMissed = [];
+      loadWord();
+    }
+
+    function loadWord() {
+      const item = app.queue[app.qIdx];
+      app.phase = 'playing';
+      app.attemptsLeft = 3;
+      app.hintStep = 0;
+      app.placed = item.parts.map(() => null);
+      app.locked = item.parts.map(() => false);
+      app.trayChoices = item.parts.map((ans, idx) => shuffle([ans, ...item.distractors[idx]]));
+
+      renderMissionUI();
+    }
+
+    function renderMissionUI() {
+      renderMasteryAndStages();
+      const item = app.queue[app.qIdx];
+
+      // Status strip
+      document.getElementById('hudProg').textContent = `${app.qIdx + 1} / ${app.queue.length}`;
+      document.getElementById('hudCombo').textContent = `🔥 x${app.combo}`;
+      document.getElementById('hudAttempts').textContent = '⚒️'.repeat(app.attemptsLeft) + '▫️'.repeat(3 - app.attemptsLeft);
+
+      const hmBtn = document.getElementById('btnHintMode');
+      hmBtn.classList.toggle('on', app.hintModeOn);
+      hmBtn.textContent = app.hintModeOn ? '★ 방향·극성 힌트 ON' : '☆ 방향·극성 힌트 OFF';
+      document.body.classList.toggle('hard-mode', !app.hintModeOn);
+
+      // Order card
+      document.getElementById('orderDayBadge').textContent = item.day;
+      const polEl = document.getElementById('orderPolBadge');
+      polEl.textContent = `극성 [${item.pol}]`;
+      polEl.className = `pol-badge ${item.pol === '+' ? 'pol-pos' : (item.pol === '−' ? 'pol-neg' : 'pol-neu')}`;
+      document.getElementById('orderMeaning').textContent = item.meaning;
+      document.getElementById('orderClue').textContent = `💡 ${item.clue}`;
+
+      const blankDisp = app.phase === 'resolved'
+        ? `<span class="ctx-blank" style="color:var(--ok); border-color:var(--ok);">${item.word}</span>`
+        : `<span class="ctx-blank">________</span>`;
+      document.getElementById('orderSentence').innerHTML = item.sentence.replace('________', blankDisp);
+
+      // Progressive hint banner
+      const hb = document.getElementById('hintBanner');
+      if (app.hintStep >= 1 && app.phase === 'playing') {
+        hb.innerHTML = `💡 <strong>대장간 힌트:</strong> ${item.clue}` +
+          (app.hintStep === 1 ? ' <span style="opacity:0.75;">(한 번 더 누르면 슬롯 1개가 자동 잠금됩니다)</span>' : ' <span style="color:var(--ok);">(슬롯 1개가 자동 완성되었습니다!)</span>');
+        hb.classList.add('show');
+      } else {
+        hb.classList.remove('show');
+      }
+
+      // Dynamic Forge Anvil
+      const roleLabels = { prefix: '접두사', root: '어근', suffix: '접미사' };
+      const slotsHTML = item.slotTypes.map((st, idx) => {
+        const val = app.placed[idx];
+        const isLocked = app.locked[idx];
+        const forgedCls = app.phase === 'resolved' ? 'forged-gold' : '';
+        return `
+          ${idx > 0 ? '<span class="anvil-plus">+</span>' : ''}
+          <button type="button" class="slot-box st-${st} ${val ? 'filled' : ''} ${isLocked ? 'locked' : ''} ${forgedCls}" data-slot-idx="${idx}" ${isLocked || app.phase === 'resolved' ? 'disabled' : ''}>
+            <span class="slot-role">${isLocked ? '🔒 ' : ''}${roleLabels[st]}</span>
+            <span class="slot-val">${val || '?'}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('anvilSlots').innerHTML = slotsHTML;
+
+      // Live spelling preview
+      const previewStr = app.placed.every(Boolean)
+        ? app.placed.map(p => p.replace(/^-|-$/g, '')).join('')
+        : app.placed.map(p => p || '?').join(' + ');
+      document.getElementById('anvilPreview').innerHTML = `조합 미리보기: <strong>${previewStr}</strong>`;
+
+      // Morpheme Block Tray
+      const trayEl = document.getElementById('trayGrid');
+      trayEl.className = `tray-grid cols-${item.slotTypes.length}`;
+      trayEl.style.display = app.phase === 'resolved' ? 'none' : 'grid';
+
+      if (app.phase === 'playing') {
+        trayEl.innerHTML = item.slotTypes.map((st, sIdx) => {
+          const isSlotLocked = app.locked[sIdx];
+          const tilesHTML = app.trayChoices[sIdx].map(choice => {
+            const isUsed = app.placed[sIdx] === choice;
+            const dTag = st === 'prefix' && PREFIX_TAGS[choice] ? `<span class="dir-tag">${PREFIX_TAGS[choice]}</span>` : '';
+            return `
+              <button type="button" class="morph-btn ${isUsed ? 'used-' + st : ''}" data-pick-slot="${sIdx}" data-pick-val="${choice}" ${isSlotLocked ? 'disabled' : ''}>
+                <span>${choice}</span>${dTag}
+              </button>
+            `;
+          }).join('');
+          return `
+            <div class="tray-col">
+              <div class="tray-head th-${st}">${roleLabels[st]} 블록</div>
+              <div class="tile-list">${tilesHTML}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Action buttons
+      document.getElementById('actionRow').style.display = app.phase === 'resolved' ? 'none' : 'flex';
+      document.getElementById('btnForge').disabled = !app.placed.every(Boolean);
+      document.getElementById('btnHint').disabled = app.hintStep >= 2;
+
+      // Result panel
+      const rp = document.getElementById('resultPanel');
+      if (app.phase !== 'resolved') {
+        rp.classList.remove('show', 'is-win', 'is-miss');
+        rp.innerHTML = '';
+      }
+    }
+
+    function resolveWord(isSuccess) {
+      const item = app.queue[app.qIdx];
+      app.phase = 'resolved';
+      app.placed = [...item.parts];
+      app.locked = item.parts.map(() => true);
+
+      if (isSuccess) {
+        playSFX('forge');
+        triggerSparks();
+        app.runCorrect += 1;
+        app.combo += 1;
+        if (app.combo > app.maxCombo) app.maxCombo = app.combo;
+        store.forgedIds[item.id] = true;
+        store.missedIds = store.missedIds.filter(id => id !== item.id);
+      } else {
+        playSFX('err');
+        app.combo = 0;
+        app.runMissed.push(item);
+        if (!store.missedIds.includes(item.id)) store.missedIds.push(item.id);
+      }
+      saveStore();
+      renderMissionUI();
+
+      const rp = document.getElementById('resultPanel');
+      rp.className = `result-panel show ${isSuccess ? 'is-win' : 'is-miss'}`;
+      const isLast = app.qIdx >= app.queue.length - 1;
+      const completedSent = item.sentence.replace('________', `<strong style="color:var(--ok); text-decoration:underline;">${item.word}</strong>`);
+
+      rp.innerHTML = `
+        <div class="rp-head">
+          <div class="rp-word-wrap">
+            <span class="rp-word">${isSuccess ? '⚒️ ' : '💡 '}${item.word}</span>
+            <span class="rp-split">${formatSplit(item.split)}</span>
+          </div>
+          <span class="day-badge">${item.day} · [${item.pol}]</span>
+        </div>
+
+        <div class="rp-block">
+          <div><strong>🌱 뿌리 직역 → 의미 확장:</strong> ${item.clue} → <strong>${item.meaning}</strong></div>
+          <div><strong>📖 수능 독해 브릿지:</strong> <span style="font-family:var(--font-en);">${completedSent}</span></div>
+          <div><strong>🔄 재진술(=) / 대립(↔):</strong> <span class="syn-chip">${item.syn}</span></div>
+        </div>
+
+        <div class="cognate-box">
+          <div class="cog-title">🕸️ 동계어 확장 맵 (Cognate Family Map)</div>
+          <div class="cog-chips">
+            ${item.cognates.map(c => `<span class="cog-chip">${c}</span>`).join('')}
+          </div>
+        </div>
+
+        <button type="button" id="btnNextWord" class="next-btn">${isLast ? '📊 스테이지 결과 리포트 보기' : '다음 의뢰서 (Enter) →'}</button>
+      `;
+
+      document.getElementById('btnNextWord')?.addEventListener('click', goNextWord);
+    }
+
+    function handleForgeSubmit() {
+      if (app.phase !== 'playing' || !app.placed.every(Boolean)) return;
+      const item = app.queue[app.qIdx];
+
+      let allOk = true;
+      const wrongRoles = [];
+      const roleKo = { prefix: '접두사', root: '어근', suffix: '접미사' };
+
+      item.parts.forEach((ans, idx) => {
+        if (app.placed[idx] === ans) {
+          app.locked[idx] = true;
+        } else {
+          allOk = false;
+          wrongRoles.push(roleKo[item.slotTypes[idx]]);
+        }
+      });
+
+      if (allOk) {
+        resolveWord(true);
+        return;
+      }
+
+      // Partial or wrong match
+      playSFX('err');
+      app.attemptsLeft = Math.max(0, app.attemptsLeft - 1);
+      renderMissionUI();
+
+      // Shake wrong slots and clear them after shake
+      item.parts.forEach((ans, idx) => {
+        if (app.placed[idx] !== ans) {
+          const slotEl = document.querySelector(`[data-slot-idx="${idx}"]`);
+          if (slotEl) slotEl.classList.add('wrong-shake');
+        }
+      });
+
+      showToast(`❌ ${wrongRoles.join('·')} 블록을 다시 확인해 보세요! (남은 기회 ${app.attemptsLeft}회)`);
+
+      setTimeout(() => {
+        if (app.attemptsLeft <= 0) {
+          resolveWord(false);
+        } else {
+          item.parts.forEach((ans, idx) => {
+            if (!app.locked[idx]) app.placed[idx] = null;
+          });
+          renderMissionUI();
+        }
+      }, 450);
+    }
+
+    function handleProgressiveHint() {
+      if (app.phase !== 'playing') return;
+      const item = app.queue[app.qIdx];
+      if (app.hintStep === 0) {
+        app.hintStep = 1;
+        playSFX('tap');
+        renderMissionUI();
+      } else if (app.hintStep === 1) {
+        const targetIdx = item.parts.findIndex((_, i) => !app.locked[i]);
+        if (targetIdx !== -1) {
+          app.placed[targetIdx] = item.parts[targetIdx];
+          app.locked[targetIdx] = true;
+        }
+        app.hintStep = 2;
+        playSFX('tap');
+        renderMissionUI();
+      }
+    }
+
+    function goNextWord() {
+      if (app.phase !== 'resolved') return;
+      if (app.qIdx >= app.queue.length - 1) {
+        openStageModal();
+      } else {
+        app.qIdx += 1;
+        loadWord();
+      }
+    }
+
+    function openStageModal() {
+      const total = app.queue.length;
+      const acc = total > 0 ? Math.round((app.runCorrect / total) * 100) : 0;
+      const passed = acc >= 85;
+      const perfect = acc === 100;
+
+      if (app.stageId === 'mix') {
+        if (passed) {
+          store.mixStreak += 1;
+          if (store.mixStreak > store.mixBest) store.mixBest = store.mixStreak;
+        } else {
+          store.mixStreak = 0;
+        }
+      } else if (!app.isRetryRun) {
+        const prev = store.stageBest[app.stageId];
+        store.stageBest[app.stageId] = {
+          bestAcc: prev ? Math.max(prev.bestAcc, acc) : acc,
+          cleared: (prev && prev.cleared) || passed,
+          perfect: (prev && prev.perfect) || perfect
+        };
+      }
+      saveStore();
+      renderMasteryAndStages();
+
+      let rank = '견습 대장장이';
+      if (perfect) rank = '👑 그랜드 포지 마스터';
+      else if (acc >= 85) rank = '🔥 어원 마스터 (85% 통과!)';
+      else if (acc >= 70) rank = '⚒️ 숙련 장인';
+
+      const missedCnt = app.runMissed.length;
+      const nextMap = { '1':'2', '2':'3', '3':'4', '4':'5', '5':'mix', 'mix':'mix' };
+      const nextSt = nextMap[app.stageId] || '1';
+
+      document.getElementById('stageModalBody').innerHTML = `
+        <div class="res-hero ${passed ? 'pass' : 'fail'}">
+          <span class="res-rank">${rank}</span>
+          <div class="res-score">${app.runCorrect} / ${total} (${acc}%)</div>
+          <div style="font-size:12px; font-weight:700; color:var(--ink-sub); margin-top:4px;">
+            최대 콤보: 🔥 x${app.maxCombo} · ${passed ? '수현T 85% 컷 통과!' : '85% 통과까지 조금 더 단련해 보세요!'}
+          </div>
+        </div>
+        <div class="modal-btn-col">
+          ${missedCnt > 0 ? `<button type="button" id="btnRetryMissed" class="m-btn m-btn-retry">🔁 오답만 다시 단조하기 (${missedCnt}어)</button>` : ''}
+          <div class="modal-btn-row">
+            <button type="button" id="btnNextSt" class="m-btn m-btn-primary">${app.stageId === 'mix' ? '🔥 새 랜덤 10제' : '다음 스테이지 →'}</button>
+            <button type="button" id="btnCloseSt" class="m-btn m-btn-outline">닫기</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('stageModal').classList.add('open');
+
+      document.getElementById('btnRetryMissed')?.addEventListener('click', () => {
+        const pool = [...app.runMissed];
+        document.getElementById('stageModal').classList.remove('open');
+        startStage(app.stageId, pool, true);
+      });
+      document.getElementById('btnNextSt')?.addEventListener('click', () => {
+        document.getElementById('stageModal').classList.remove('open');
+        startStage(nextSt);
+      });
+      document.getElementById('btnCloseSt')?.addEventListener('click', () => {
+        document.getElementById('stageModal').classList.remove('open');
+      });
+    }
+
+    /* =========================================================================
+       6. MODE 2: SANDBOX LAB ENGINE
+       ========================================================================= */
+    function renderSandbox() {
+      document.getElementById('sbCountBadge').textContent = `발견 ${store.sandboxFound.length} / ${SB_TOTAL}`;
+
+      document.getElementById('sbPrefixTiles').innerHTML = SB_PREFIXES.map(p => `
+        <button type="button" class="sb-tile ${app.sbPrefix === p.id ? 'sel-p' : ''}" data-sbp="${p.id}">
+          <span class="sb-m">${p.label}</span>
+          <span class="sb-g">${p.gloss}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('sbRootTiles').innerHTML = SB_ROOTS.map(r => `
+        <button type="button" class="sb-tile ${app.sbRoot === r.id ? 'sel-r' : ''}" data-sbr="${r.id}">
+          <span class="sb-m">${r.label}</span>
+          <span class="sb-g">${r.gloss}</span>
+        </button>
+      `).join('');
+
+      const logEl = document.getElementById('sbLog');
+      logEl.innerHTML = store.sandboxFound.length
+        ? store.sandboxFound.map(w => `<span class="sb-log-chip">${w}</span>`).join('')
+        : '<span style="font-size:11.5px; color:var(--muted);">아직 발견한 조합이 없습니다. 위 블록을 조합해 보세요!</span>';
+
+      const resEl = document.getElementById('sbResult');
+      if (!app.sbPrefix || !app.sbRoot) {
+        resEl.className = 'sb-result';
+        resEl.innerHTML = `<div style="font-size:13px; font-weight:800; color:var(--muted);">접두사와 어근을 각각 1개씩 선택하면 즉시 단조됩니다 ⚒️</div>`;
+        return;
+      }
+
+      const key = `${app.sbPrefix}+${app.sbRoot}`;
+      const hit = SB_COMBOS[key];
+      if (hit) {
+        const isNew = !store.sandboxFound.includes(hit.w);
+        if (isNew) {
+          store.sandboxFound.push(hit.w);
+          saveStore();
+          document.getElementById('sbCountBadge').textContent = `발견 ${store.sandboxFound.length} / ${SB_TOTAL}`;
+          logEl.innerHTML = store.sandboxFound.map(w => `<span class="sb-log-chip">${w}</span>`).join('');
+        }
+        playSFX('forge');
+        resEl.className = 'sb-result found';
+        resEl.innerHTML = `
+          <div style="font-size:11px; font-weight:900; color:var(--ok);">${isNew ? '✨ 새로운 LINK 단어 발견!' : '✓ 발견 완료된 LINK 단어'} · ${hit.day}</div>
+          <div style="font-family:var(--font-en); font-size:22px; font-weight:900;">${hit.w} <span style="font-size:13.5px; color:var(--ink-sub);">(${hit.split})</span></div>
+          <div style="font-size:13.5px; font-weight:800; color:var(--ink);">${hit.m}</div>
+        `;
+      } else {
+        playSFX('tap');
+        const pObj = SB_PREFIXES.find(x => x.id === app.sbPrefix);
+        const rObj = SB_ROOTS.find(x => x.id === app.sbRoot);
+        resEl.className = 'sb-result fizzle';
+        resEl.innerHTML = `
+          <div style="font-size:12.5px; font-weight:900; color:var(--muted);">💨 칙— 표준 LINK 조합이 아닙니다</div>
+          <div style="font-size:12px; font-weight:700; color:var(--ink-sub);">직역 느낌: "${pObj.gloss} + ${rObj.gloss}" — 다른 접두사나 어근을 조합해 보세요!</div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       7. FORGE CODEX MODAL (📖 어원 도감)
+       ========================================================================= */
+    function renderCodex() {
+      const q = app.codexSearch.trim().toLowerCase();
+      const list = WORDS.filter(item => {
+        if (app.codexFilter === 'v1' && item.stage > 3) return false;
+        if (app.codexFilter === 's6' && item.stage !== 4) return false;
+        if (app.codexFilter === 's7' && item.stage !== 5) return false;
+        if (app.codexFilter === 'todo' && store.forgedIds[item.id] && !store.missedIds.includes(item.id)) return false;
+        if (q) {
+          const hay = `${item.word} ${item.split} ${item.meaning} ${item.day} ${item.clue}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const el = document.getElementById('codexList');
+      if (!list.length) {
+        el.innerHTML = `<div style="text-align:center; padding:24px; color:var(--muted); font-size:12px; font-weight:700;">조건에 맞는 단어가 없습니다.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(item => {
+        const unlocked = app.teacherCodex || Boolean(store.forgedIds[item.id]);
+        const isMissed = store.missedIds.includes(item.id);
+        return `
+          <div class="cx-card ${unlocked ? '' : 'locked'}">
+            <div class="cx-top">
+              <span>${item.day} · [${item.pol}] ${isMissed ? '· ⚠️ 오답' : ''}</span>
+              <span>${unlocked ? '⚒️ 단조 완료' : '🔒 미발견'}</span>
+            </div>
+            <div class="cx-w ${unlocked ? '' : 'cx-blur'}">${item.word} <span style="font-size:12px; color:var(--muted);">(${item.split})</span></div>
+            <div class="cx-m ${unlocked ? '' : 'cx-blur'}">${item.meaning} — ${item.clue}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       8. EVENT BINDINGS
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      if (store.darkMode) {
+        document.body.classList.add('dark');
+        const bd = document.getElementById('btnDark');
+        if (bd) { bd.classList.add('active'); bd.textContent = '☀️ 라이트'; }
+      }
+
+      startStage('1');
+      renderSandbox();
+
+      // Dark mode & Sound
+      document.getElementById('btnDark')?.addEventListener('click', () => {
+        store.darkMode = !store.darkMode;
+        document.body.classList.toggle('dark', store.darkMode);
+        const btn = document.getElementById('btnDark');
+        if (btn) {
+          btn.classList.toggle('active', store.darkMode);
+          btn.textContent = store.darkMode ? '☀️ 라이트' : '🌙 다크';
+        }
+        saveStore();
+      });
+
+      document.getElementById('btnSound')?.addEventListener('click', () => {
+        app.soundOn = !app.soundOn;
+        const btn = document.getElementById('btnSound');
+        if (btn) {
+          btn.classList.toggle('active', app.soundOn);
+          btn.textContent = app.soundOn ? '🔊 효과음' : '🔇 효과음';
+        }
+        if (app.soundOn) playSFX('tap');
+      });
+
+      // Main Mode Tabs
+      document.getElementById('mainTabs')?.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-mode]');
+        if (!tab) return;
+        app.mode = tab.dataset.mode;
+        document.querySelectorAll('#mainTabs .main-tab').forEach(t => t.classList.toggle('active', t === tab));
+        document.getElementById('missionPanel').classList.toggle('active', app.mode === 'mission');
+        document.getElementById('sandboxPanel').classList.toggle('active', app.mode === 'sandbox');
+      });
+
+      // Stage Selector
+      document.getElementById('stageGrid')?.addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-stage]');
+        if (!pill) return;
+        startStage(pill.dataset.stage);
+      });
+
+      // Hint Mode Toggle
+      document.getElementById('btnHintMode')?.addEventListener('click', () => {
+        app.hintModeOn = !app.hintModeOn;
+        renderMissionUI();
+      });
+
+      // Anvil Slot Tap (Remove unlocked tile)
+      document.getElementById('anvilSlots')?.addEventListener('click', (e) => {
+        const slot = e.target.closest('[data-slot-idx]');
+        if (!slot || app.phase !== 'playing') return;
+        const idx = Number(slot.dataset.slotIdx);
+        if (app.locked[idx]) return;
+        app.placed[idx] = null;
+        playSFX('tap');
+        renderMissionUI();
+      });
+
+      // Morpheme Tray Tap
+      document.getElementById('trayGrid')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pick-slot]');
+        if (!btn || app.phase !== 'playing') return;
+        const sIdx = Number(btn.dataset.pickSlot);
+        if (app.locked[sIdx]) return;
+        const val = btn.dataset.pickVal;
+        app.placed[sIdx] = app.placed[sIdx] === val ? null : val;
+        playSFX('tap');
+        renderMissionUI();
+      });
+
+      // Action Buttons
+      document.getElementById('btnHint')?.addEventListener('click', handleProgressiveHint);
+      document.getElementById('btnClear')?.addEventListener('click', () => {
+        if (app.phase !== 'playing') return;
+        app.placed = app.placed.map((v, i) => app.locked[i] ? v : null);
+        playSFX('tap');
+        renderMissionUI();
+      });
+      document.getElementById('btnForge')?.addEventListener('click', handleForgeSubmit);
+
+      // Keyboard Support (Enter to Forge / Next)
+      document.addEventListener('keydown', (e) => {
+        if (document.querySelector('.modal-overlay.open') || app.mode !== 'mission') return;
+        if (e.key === 'Enter') {
+          if (app.phase === 'playing' && app.placed.every(Boolean)) {
+            e.preventDefault();
+            handleForgeSubmit();
+          } else if (app.phase === 'resolved') {
+            e.preventDefault();
+            goNextWord();
+          }
+        }
+      });
+
+      // Sandbox Clicks
+      document.getElementById('sbPrefixTiles')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sbp]');
+        if (!btn) return;
+        app.sbPrefix = app.sbPrefix === btn.dataset.sbp ? null : btn.dataset.sbp;
+        renderSandbox();
+      });
+      document.getElementById('sbRootTiles')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sbr]');
+        if (!btn) return;
+        app.sbRoot = app.sbRoot === btn.dataset.sbr ? null : btn.dataset.sbr;
+        renderSandbox();
+      });
+
+      // Modal Close Helper
+      const bindClose = (ovId, btnId) => {
+        const ov = document.getElementById(ovId);
+        const btn = document.getElementById(btnId);
+        if (!ov || !btn) return;
+        btn.addEventListener('click', () => ov.classList.remove('open'));
+        ov.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('open'); });
+      };
+      bindClose('stageModal', 'closeStageModal');
+      bindClose('codexModal', 'closeCodexModal');
+      bindClose('rulesModal', 'closeRulesModal');
+
+      document.getElementById('btnRules')?.addEventListener('click', () => {
+        document.getElementById('rulesModal')?.classList.add('open');
+      });
+
+      // Codex Modal
+      document.getElementById('btnCodex')?.addEventListener('click', () => {
+        renderCodex();
+        document.getElementById('codexModal')?.classList.add('open');
+      });
+      document.getElementById('chkTeacherCodex')?.addEventListener('change', (e) => {
+        app.teacherCodex = e.target.checked;
+        renderCodex();
+      });
+      document.getElementById('codexSearch')?.addEventListener('input', (e) => {
+        app.codexSearch = e.target.value;
+        renderCodex();
+      });
+      document.getElementById('codexFilters')?.addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-cfilter]');
+        if (!pill) return;
+        app.codexFilter = pill.dataset.cfilter;
+        document.querySelectorAll('#codexFilters .f-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        renderCodex();
+      });
+
+      // Safe 2-Click Reset All
+      let resetT = null;
+      document.getElementById('btnResetAll')?.addEventListener('click', () => {
+        const btn = document.getElementById('btnResetAll');
+        if (!btn) return;
+        if (!app.resetConfirm) {
+          app.resetConfirm = true;
+          btn.classList.add('confirming');
+          btn.textContent = '정말 전체 초기화?';
+          clearTimeout(resetT);
+          resetT = setTimeout(() => {
+            app.resetConfirm = false;
+            btn.classList.remove('confirming');
+            btn.textContent = '학습 기록 초기화';
+          }, 3500);
+          return;
+        }
+        clearTimeout(resetT);
+        app.resetConfirm = false;
+        btn.classList.remove('confirming');
+        btn.textContent = '학습 기록 초기화';
+        store.forgedIds = {};
+        store.missedIds = [];
+        store.stageBest = {};
+        store.mixStreak = 0;
+        store.mixBest = 0;
+        store.sandboxFound = [];
+        saveStore();
+        startStage('1');
+        renderSandbox();
+        renderCodex();
+        showToast('모든 단조 기록과 어원 도감이 초기화되었습니다.');
+      });
+    });
+  </script>
+</body>
+</html>
